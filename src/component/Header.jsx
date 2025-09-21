@@ -1,34 +1,31 @@
 
 import removeIcon from "../assets/images/icon-remove.svg";
 
-const Header = () => {
+const Header = ({filters, clearFilters}) => {
 
     return(
         <header>
+        {
+            (filters.length > 0) &&  
             <section className="flex">
                 <div className="flex">
-                    <p className="filters">
-                        <span>Frontend</span>
-                        <button>
-                            <img src={removeIcon} alt='remove' />
-                        </button>
-                    </p>
-                    <p className="filters">
-                        <span>Frontend</span>
-                        <button>
-                            <img src={removeIcon} alt='remove' />
-                        </button>
-                    </p>
-                    <p className="filters">
-                        <span>Frontend</span>
-                        <button>
-                            <img src={removeIcon} alt='remove' />
-                        </button>
-                    </p>
+                    {
+                        filters.map(filter => {
+                            return(
+                                <p className="filters">
+                                    <span>{filter}</span>
+                                    <button>
+                                        <img src={removeIcon} alt="remove" />
+                                    </button>
+                                </p>
+                            )
+                        })
+                    }
                 </div>
 
-                <button className="clear">Clear</button>
+                <button className="clear" onClick={clearFilters}>Clear</button>
             </section>
+        }
       </header>
     )
 }
