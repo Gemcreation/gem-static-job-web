@@ -1,4 +1,6 @@
 
+$shadow: 0px 0px 15px 0px #cccccc7e;
+
 @import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
 
 *{
@@ -33,12 +35,21 @@ header{
     margin: auto;
     padding: 15px;
     position: absolute;
-    top: 120px;
+    top: 100%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+    border-radius: 5px;
+    box-shadow: $shadow;
   }
+
+  div.flex{
+    width: 85%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
   .filters{
-    margin-right: 10px;
+    margin: 5px 10px 5pxpx 0px;
     background-color: hsl(180, 31%, 95%);
     display: flex;
     align-items: center;
@@ -76,6 +87,8 @@ article{
   background-color: hsl(0, 0%, 100%);
   margin: 15px 0px;
   padding: 20px;
+  border-radius: 5px;
+  box-shadow: $shadow;
 
   button{
     background-color: hsl(180, 21%, 95%);
@@ -116,10 +129,11 @@ article{
       padding: 2px 5px 2px;
       border-radius: 10px;
       text-transform: uppercase;
+      font-family: 800;
+      padding-top: 5px;
     }
     .job-new{
       background-color: hsl(180, 29%, 50%);
-      color: #fff;
     }
     .job-featured{
       background-color: hsl(180, 14%, 20%);
@@ -139,5 +153,48 @@ article{
 div.job-details :last-of-type{
   span{
     color: hsl(180, 8%, 52%);
+  }
+}
+
+@media screen and (max-width: 600px) {
+ 
+  header{
+    background-image: url("./assets/images/bg-header-mobile.svg");
+  }
+
+  main{
+    margin-top: 100px;
+  }
+
+  article{
+    flex-direction: column;
+    position: relative;
+    margin: 45px 0px;
+
+    img{
+      position: absolute;
+      width: 60px;
+      top: -30px;
+    }
+
+    .job-details{
+      padding-top: 20px;
+    }
+
+    div{
+      width: 100%;
+    }
+
+    button{
+      margin-left: 0px;
+    }
+  }
+
+  article > div.flex{
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid hsl(180, 8%, 52%);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
   }
 }
