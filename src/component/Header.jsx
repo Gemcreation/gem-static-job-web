@@ -13,7 +13,7 @@ const Header = ({filters, clearFilters}) => {
                         filters.map(filter => {
                             return(
                                 <p className="filters">
-                                    <span>{filter}</span>
+                                    <span>{filter.value}</span>
                                     <button>
                                         <img src={removeIcon} alt="remove" />
                                     </button>

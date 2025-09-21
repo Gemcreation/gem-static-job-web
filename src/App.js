@@ -10,9 +10,20 @@ function App() {
   const [jobs, setJobs] = useState(jobsData);
   const [filters, setFilters] = useState([]);
 
+  // {type: "role", value: "senior"}
+
   const addFilter = (data) => {
-    if (filters.indexOf(data) < 0) {
-      setFilters([...filters, data]);
+    const dataExisting = filters.some(filter => filter.type === data.type && filter.value === data.value);
+    if (!dataExisting) {
+
+      const updatedFilters = [...filters, data];
+      setFilters(updatedFilters);
+      
+      // const filteredJobs = jobs.filter(job => {
+      //   return updatedFilters.indexOf(job.role) > -1
+      // })
+
+      // setJobs(filteredJobs);
     }
   }
 
