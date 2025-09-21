@@ -1,7 +1,7 @@
 
 import removeIcon from "../assets/images/icon-remove.svg";
 
-const Header = ({filters, clearFilters}) => {
+const Header = ({filters, clearFilters, removeFilter}) => {
 
     return(
         <header>
@@ -14,7 +14,7 @@ const Header = ({filters, clearFilters}) => {
                             return(
                                 <p className="filters">
                                     <span>{filter.value}</span>
-                                    <button>
+                                    <button onClick={() => removeFilter(filter)}>
                                         <img src={removeIcon} alt="remove" />
                                     </button>
                                 </p>
